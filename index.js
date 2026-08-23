@@ -106,8 +106,6 @@ server.setRequestHandler(ListResourcesRequestSchema, async () => {
     ],
   };
 });
-
-
 server.setRequestHandler(ReadResourceRequestSchema, async (request) => {
   if (request.params.uri === "memo://networking/subnet-26") {
     return {
@@ -122,7 +120,6 @@ server.setRequestHandler(ReadResourceRequestSchema, async (request) => {
   }
   throw new Error("Resource not found");
 });
-
 const transport = new StdioServerTransport();
 await server.connect(transport);
 console.error("Matrix & Network MCP server running on stdio");
